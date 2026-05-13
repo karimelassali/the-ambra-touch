@@ -48,18 +48,18 @@ export default function Navigation() {
             : "bg-transparent"
         }`}
       >
-        <nav className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between h-20">
+        <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="#" className="relative z-10 flex items-center gap-3">
+          <a href="#" className="relative z-10 flex items-center gap-2 sm:gap-3 shrink-0">
             <Image
               src="/logo.jpg"
               alt="AMBRA Logo"
-              width={40}
-              height={40}
-              className="rounded-full"
+              width={36}
+              height={36}
+              className="rounded-full md:w-10 md:h-10"
               priority
             />
-            <span className="font-display text-2xl font-semibold tracking-wide text-ink">
+            <span className="font-display text-xl sm:text-2xl font-semibold tracking-wide text-ink hidden min-[360px]:block">
               AMBRA
             </span>
           </a>
@@ -106,8 +106,8 @@ export default function Navigation() {
             </div>
           </div>
 
-          {/* Mobile Hamburger */}
-          <div className="flex gap-4 md:hidden relative z-10 items-center">
+          {/* Mobile Hamburger & Lang */}
+          <div className="flex gap-2 sm:gap-4 md:hidden relative z-10 items-center shrink-0">
             {/* Language Switcher (Mobile) */}
             <div className="flex p-1 bg-ink/5 rounded-full border border-ink/5">
               {(["it", "en", "ur"] as Language[]).map((l) => (
