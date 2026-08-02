@@ -42,24 +42,24 @@ export default function Navigation() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full max-w-[100vw] overflow-hidden transition-all duration-500 ${
           scrolled
             ? "bg-paper/90 backdrop-blur-xl shadow-[0_1px_0_0_var(--color-divider)]"
             : "bg-transparent"
         }`}
       >
-        <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between h-20">
+        <nav className="w-full max-w-[1400px] mx-auto px-4 md:px-10 flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="#" className="relative z-10 flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="#" className="relative z-10 flex items-center gap-2 shrink-0">
             <Image
               src="/logo.jpg"
               alt="AMBRA Logo"
-              width={36}
-              height={36}
-              className="rounded-full md:w-10 md:h-10"
+              width={32}
+              height={32}
+              className="rounded-full md:w-10 md:h-10 shrink-0"
               priority
             />
-            <span className="font-display text-xl sm:text-2xl font-semibold tracking-wide text-ink hidden min-[360px]:block">
+            <span className="font-display text-lg sm:text-2xl font-semibold tracking-wide text-ink shrink-0">
               AMBRA
             </span>
           </a>
@@ -107,14 +107,14 @@ export default function Navigation() {
           </div>
 
           {/* Mobile Hamburger & Lang */}
-          <div className="flex gap-2 sm:gap-4 md:hidden relative z-10 items-center shrink-0">
+          <div className="flex gap-2 md:hidden relative z-10 items-center justify-end shrink-0">
             {/* Language Switcher (Mobile) */}
-            <div className="flex p-1 bg-ink/5 rounded-full border border-ink/5">
+            <div className="flex p-1 bg-ink/5 rounded-full border border-ink/5 shrink-0">
               {(["it", "en", "ur"] as Language[]).map((l) => (
                 <button
                   key={l}
                   onClick={() => { setLang(l); setMobileOpen(false); }}
-                  className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${
+                  className={`w-6 h-6 flex items-center justify-center rounded-full transition-colors ${
                     lang === l ? "bg-white shadow-sm" : "opacity-60"
                   }`}
                 >
@@ -128,7 +128,7 @@ export default function Navigation() {
             </div>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="w-10 h-10 flex flex-col items-center justify-center gap-1.5"
+              className="w-10 h-10 flex flex-col items-center justify-center gap-1.5 shrink-0 -mr-2"
               aria-label="Toggle menu"
             >
               <motion.span

@@ -87,8 +87,12 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-paper text-ink overflow-x-hidden">
-        <TranslationProvider>{children}</TranslationProvider>
+      <body className="min-h-full flex flex-col bg-paper text-ink overflow-x-hidden w-full">
+        <TranslationProvider>
+          <div className="overflow-x-hidden w-full flex flex-col min-h-screen">
+            {children}
+          </div>
+        </TranslationProvider>
       </body>
     </html>
   );
